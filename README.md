@@ -1,110 +1,130 @@
-<a href="https://demo-nextjs-with-supabase.vercel.app/">
-  <img alt="Next.js and Supabase Starter Kit - the fastest way to build apps with Next.js and Supabase" src="https://demo-nextjs-with-supabase.vercel.app/opengraph-image.png">
-  <h1 align="center">Next.js and Supabase Starter Kit</h1>
-</a>
+# nextjs-supabase-app
 
-<p align="center">
- The fastest way to build apps with Next.js and Supabase
-</p>
+Next.js 16과 Supabase로 만드는 웹 애플리케이션 실습 프로젝트입니다.
 
-<p align="center">
-  <a href="#features"><strong>Features</strong></a> ·
-  <a href="#demo"><strong>Demo</strong></a> ·
-  <a href="#deploy-to-vercel"><strong>Deploy to Vercel</strong></a> ·
-  <a href="#clone-and-run-locally"><strong>Clone and run locally</strong></a> ·
-  <a href="#feedback-and-issues"><strong>Feedback and issues</strong></a>
-  <a href="#more-supabase-examples"><strong>More Examples</strong></a>
-</p>
-<br/>
+현재는 이메일 인증과 개발 환경 구성까지 마친 상태이며, 서비스 기능은 이 위에 추가할 예정입니다.
 
-## Features
+## 주요 기능
 
-- Works across the entire [Next.js](https://nextjs.org) stack
-  - App Router
-  - Pages Router
-  - Proxy
-  - Client
-  - Server
-  - It just works!
-- supabase-ssr. A package to configure Supabase Auth to use cookies
-- Password-based authentication block installed via the [Supabase UI Library](https://supabase.com/ui/docs/nextjs/password-based-auth)
-- Styling with [Tailwind CSS](https://tailwindcss.com)
-- Components with [shadcn/ui](https://ui.shadcn.com/)
-- Optional deployment with [Supabase Vercel Integration and Vercel deploy](#deploy-your-own)
-  - Environment variables automatically assigned to Vercel project
+- 이메일 회원가입, 로그인, 로그아웃
+- 비밀번호 재설정
+- 로그인한 사용자만 볼 수 있는 페이지
+- 라이트, 다크, 시스템 테마 전환
 
-## Demo
+## 기술 스택
 
-You can view a fully working demo at [demo-nextjs-with-supabase.vercel.app](https://demo-nextjs-with-supabase.vercel.app/).
+| 분류       | 기술                                       |
+| ---------- | ------------------------------------------ |
+| 프레임워크 | Next.js 16 (App Router), React 19          |
+| 언어       | TypeScript 5                               |
+| 백엔드     | Supabase (Auth, PostgreSQL)                |
+| 스타일     | Tailwind CSS 3, shadcn/ui, next-themes     |
+| 코드 품질  | ESLint 9, Prettier 3, Husky 9, lint-staged |
 
-## Deploy to Vercel
+## 시작하기
 
-Vercel deployment will guide you through creating a Supabase account and project.
+### 준비물
 
-After installation of the Supabase integration, all relevant environment variables will be assigned to the project so the deployment is fully functioning.
+- Node.js 22.22.1 이상
+- [Supabase](https://supabase.com/dashboard) 프로젝트
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&project-name=nextjs-with-supabase&repository-name=nextjs-with-supabase&demo-title=nextjs-with-supabase&demo-description=This+starter+configures+Supabase+Auth+to+use+cookies%2C+making+the+user%27s+session+available+throughout+the+entire+Next.js+app+-+Client+Components%2C+Server+Components%2C+Route+Handlers%2C+Server+Actions+and+Middleware.&demo-url=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2F&external-id=https%3A%2F%2Fgithub.com%2Fvercel%2Fnext.js%2Ftree%2Fcanary%2Fexamples%2Fwith-supabase&demo-image=https%3A%2F%2Fdemo-nextjs-with-supabase.vercel.app%2Fopengraph-image.png)
+### 1. 설치
 
-The above will also clone the Starter kit to your GitHub, you can clone that locally and develop locally.
-
-If you wish to just develop locally and not deploy to Vercel, [follow the steps below](#clone-and-run-locally).
-
-## Clone and run locally
-
-1. You'll first need a Supabase project which can be made [via the Supabase dashboard](https://database.new)
-
-2. Create a Next.js app using the Supabase Starter template npx command
-
-   ```bash
-   npx create-next-app --example with-supabase with-supabase-app
-   ```
-
-   ```bash
-   yarn create next-app --example with-supabase with-supabase-app
-   ```
-
-   ```bash
-   pnpm create next-app --example with-supabase with-supabase-app
-   ```
-
-3. Use `cd` to change into the app's directory
-
-   ```bash
-   cd with-supabase-app
-   ```
-
-4. Rename `.env.example` to `.env.local` and update the following:
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=[INSERT SUPABASE PROJECT URL]
-NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=[INSERT SUPABASE PROJECT API PUBLISHABLE OR ANON KEY]
+```bash
+git clone https://github.com/Bluejin7200/nextjs-supabase-app.git
+cd nextjs-supabase-app
+npm install
 ```
 
-> [!NOTE]
-> This example uses `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, which refers to Supabase's new **publishable** key format.
-> Both legacy **anon** keys and new **publishable** keys can be used with this variable name during the transition period. Supabase's dashboard may show `NEXT_PUBLIC_SUPABASE_ANON_KEY`; its value can be used in this example.
-> See the [full announcement](https://github.com/orgs/supabase/discussions/29260) for more information.
+### 2. 환경변수 설정
 
-Both `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` can be found in [your Supabase project's API settings](https://supabase.com/dashboard/project/_?showConnect=true)
+```bash
+cp .env.example .env.local
+```
 
-5. You can now run the Next.js local development server:
+`.env.local`에 Supabase 프로젝트의 값을 입력합니다. 값은 Supabase 대시보드의 **Connect** 화면이나 API 설정에서 확인할 수 있습니다.
 
-   ```bash
-   npm run dev
-   ```
+| 변수                                   | 설명                                 |
+| -------------------------------------- | ------------------------------------ |
+| `NEXT_PUBLIC_SUPABASE_URL`             | 프로젝트 URL                         |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable 키 (기존 anon 키도 가능) |
 
-   The starter kit should now be running on [localhost:3000](http://localhost:3000/).
+### 3. Supabase 인증 메일 설정
 
-6. This template comes with the default shadcn/ui style initialized. If you instead want other ui.shadcn styles, delete `components.json` and [re-install shadcn/ui](https://ui.shadcn.com/docs/installation/next)
+회원가입 확인과 비밀번호 재설정 메일의 링크는 `/auth/confirm`에서 처리합니다. Supabase 대시보드의 **Authentication** 메뉴에서 다음을 설정합니다.
 
-> Check out [the docs for Local Development](https://supabase.com/docs/guides/getting-started/local-development) to also run Supabase locally.
+1. **URL Configuration**의 Site URL을 `http://localhost:3000`으로 지정
+2. **Email Templates**의 링크 주소를 다음과 같이 변경
 
-## Feedback and issues
+**Confirm signup**
 
-Please file feedback and issues over on the [Supabase GitHub org](https://github.com/supabase/supabase/issues/new/choose).
+```text
+{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next=/protected
+```
 
-## More Supabase examples
+**Reset password**
 
-- [Next.js Subscription Payments Starter](https://github.com/vercel/nextjs-subscription-payments)
-- [Cookie-based Auth and the Next.js 13 App Router (free course)](https://youtube.com/playlist?list=PL5S4mPUpp4OtMhpnp93EFSo42iQ40XjbF)
-- [Supabase Auth and the Next.js App Router](https://github.com/supabase/supabase/tree/master/examples/auth/nextjs)
+```text
+{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=recovery&next=/auth/update-password
+```
+
+### 4. 실행
+
+```bash
+npm run dev
+```
+
+브라우저에서 [http://localhost:3000](http://localhost:3000)을 엽니다.
+
+## 페이지
+
+| 경로                    | 설명             | 로그인           |
+| ----------------------- | ---------------- | ---------------- |
+| `/`                     | 홈               | 불필요           |
+| `/auth/sign-up`         | 회원가입         | 불필요           |
+| `/auth/login`           | 로그인           | 불필요           |
+| `/auth/forgot-password` | 재설정 메일 요청 | 불필요           |
+| `/auth/update-password` | 새 비밀번호 입력 | 메일 링크로 접속 |
+| `/protected`            | 내 페이지        | 필요             |
+
+`proxy.ts`가 요청마다 로그인 상태를 확인하며, 로그인하지 않은 사용자가 `/`와 `/auth/*` 외의 페이지에 접근하면 로그인 페이지로 이동시킵니다.
+
+## 폴더 구조
+
+```text
+├── app/                 # 페이지와 레이아웃
+│   ├── auth/            # 회원가입, 로그인, 비밀번호 재설정
+│   └── protected/       # 로그인이 필요한 페이지
+├── components/          # 공통 컴포넌트와 인증 폼
+│   └── ui/              # shadcn/ui 기본 컴포넌트
+├── lib/
+│   ├── supabase/        # 브라우저, 서버, 프록시용 Supabase 클라이언트
+│   └── types/           # Supabase 자동 생성 타입
+├── docs/guides/         # 개발 가이드
+├── .claude/             # Claude Code 에이전트와 명령어
+└── proxy.ts             # 세션 갱신과 접근 제어
+```
+
+## 명령어
+
+| 명령어           | 설명                  |
+| ---------------- | --------------------- |
+| `npm run dev`    | 개발 서버 실행        |
+| `npm run build`  | 프로덕션 빌드         |
+| `npm run start`  | 빌드 결과 실행        |
+| `npm run check`  | 타입, 린트, 포맷 검사 |
+| `npm run format` | 코드 포맷 자동 수정   |
+
+커밋할 때 Husky가 변경된 파일의 린트와 포맷, 프로젝트 전체의 타입을 자동으로 검사합니다.
+
+## 개발 가이드
+
+- [Next.js 16](docs/guides/nextjs-16.md)
+- [프로젝트 구조](docs/guides/project-structure.md)
+- [컴포넌트 패턴](docs/guides/component-patterns.md)
+- [폼 처리](docs/guides/forms-react-hook-form.md)
+- [스타일링](docs/guides/styling-guide.md)
+
+## 참고
+
+[Next.js + Supabase 스타터 템플릿](https://github.com/vercel/next.js/tree/canary/examples/with-supabase)을 바탕으로 만들었습니다.
