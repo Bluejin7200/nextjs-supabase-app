@@ -198,7 +198,7 @@ npx shadcn@latest add select textarea
 
 ```tsx
 // app/layout.tsx (현재 코드 일부)
-<html lang="en" suppressHydrationWarning>
+<html lang="ko" suppressHydrationWarning>
   <body className={`${geistSans.className} antialiased`}>
     <ThemeProvider
       attribute="class"

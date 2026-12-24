@@ -37,8 +37,6 @@ app/
 ├── page.tsx                    # 홈페이지 (/)
 ├── globals.css                 # 전역 CSS 및 색상 변수
 ├── favicon.ico
-├── opengraph-image.png
-├── twitter-image.png
 ├── auth/                       # 인증 페이지 (비로그인 접근 가능)
 │   ├── login/page.tsx          # /auth/login
 │   ├── sign-up/page.tsx        # /auth/sign-up
@@ -73,21 +71,19 @@ components/
 │   ├── dropdown-menu.tsx
 │   ├── input.tsx
 │   └── label.tsx
-├── tutorial/                   # 스타터 안내용 컴포넌트 (삭제 가능)
 ├── login-form.tsx              # 인증 폼
 ├── sign-up-form.tsx
 ├── forgot-password-form.tsx
 ├── update-password-form.tsx
 ├── auth-button.tsx             # 로그인 상태 표시 (Server Component)
 ├── logout-button.tsx
-├── theme-switcher.tsx          # 테마 전환
-├── hero.tsx
-└── ...                         # 스타터 템플릿 컴포넌트
+├── site-header.tsx             # 공통 헤더 (로그인 상태, 테마 전환)
+└── theme-switcher.tsx          # 테마 전환
 ```
 
 **🧩 컴포넌트 분류 규칙:**
 
-지금은 `ui/`와 `tutorial/` 외의 컴포넌트가 `components/` 바로 아래에 있습니다. 파일이 늘어나면 다음 기준으로 폴더를 만듭니다.
+지금은 `ui/` 외의 컴포넌트가 `components/` 바로 아래에 있습니다. 파일이 늘어나면 다음 기준으로 폴더를 만듭니다.
 
 1. **ui/**: shadcn/ui 기반의 재사용 가능한 기본 컴포넌트. 비즈니스 로직 없이 props로만 제어
 2. **layout/**: 헤더, 푸터, 컨테이너 등 페이지 구조
