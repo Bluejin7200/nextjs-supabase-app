@@ -22,7 +22,7 @@
 | -------------------------- | ------------------------------------------------------------------ |
 | `@import "tailwindcss"`    | `@tailwind base; @tailwind components; @tailwind utilities;`       |
 | `@theme { ... }`           | `tailwind.config.ts`의 `theme.extend`                              |
-| `@import "tw-animate-css"` | `tailwind.config.ts`의 `plugins: [require("tailwindcss-animate")]` |
+| `@import "tw-animate-css"` | `tailwind.config.ts`의 `plugins: [tailwindcssAnimate]` |
 | `shadow-xs`, `rounded-xs`  | `shadow-sm`, `rounded-sm`                                          |
 | `outline-hidden`           | `outline-none`                                                     |
 | `bg-(--my-color)`          | `bg-[var(--my-color)]`                                             |
@@ -45,7 +45,7 @@
 
 ### 클래스 작성 순서
 
-자동 정렬 플러그인은 설치되어 있지 않으므로 다음 순서를 직접 따르세요:
+Prettier의 Tailwind 플러그인이 `className`, `cn()`, `cva()` 안의 순서를 자동으로 정렬합니다. `cn()`에서 여러 줄로 나눌 때는 다음 기준으로 묶으세요:
 
 ```tsx
 <div className={cn(

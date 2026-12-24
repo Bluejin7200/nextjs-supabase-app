@@ -101,6 +101,8 @@ components/
 ```text
 lib/
 ├── utils.ts                    # cn(), hasEnvVars
+├── types/
+│   └── database.ts             # Supabase 자동 생성 타입 (직접 수정 금지)
 └── supabase/
     ├── client.ts               # 브라우저용 클라이언트
     ├── server.ts               # 서버용 클라이언트 (쿠키 세션)
@@ -116,7 +118,7 @@ stores/                         # Zustand 스토어
 lib/
 ├── data/                       # 데이터 조회 함수
 ├── schemas/                    # Zod 스키마
-└── types/                      # 공용 타입 (Supabase 생성 타입 포함)
+└── types/                      # 그 외 공용 타입 추가 위치
 ```
 
 Zod, React Hook Form, Zustand는 아직 설치되어 있지 않습니다. 처음 사용할 때 설치하세요.
@@ -220,7 +222,7 @@ import { LocalSection } from "./local-section";
 
 ### 4. 코드 포맷
 
-기존 코드에 맞춰 **2칸 들여쓰기, 큰따옴표, 세미콜론**을 사용합니다. Prettier는 설치되어 있지 않습니다.
+기존 코드에 맞춰 **2칸 들여쓰기, 큰따옴표, 세미콜론**을 사용합니다. Prettier가 커밋할 때 자동으로 적용하며, `npm run format`으로 직접 실행할 수도 있습니다.
 
 ### 5. 파일 크기 관리
 

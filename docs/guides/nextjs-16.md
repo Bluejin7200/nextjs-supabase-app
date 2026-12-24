@@ -2,7 +2,7 @@
 
 이 문서는 Claude Code에서 이 프로젝트(Next.js 16.5.3 + React 19 + Supabase)를 개발할 때 따라야 할 핵심 규칙과 가이드라인을 제공합니다.
 
-> **API가 확실하지 않으면** 설치된 버전의 공식 문서인 `node_modules/next/dist/docs/`를 먼저 확인하세요. `package.json`의 `next`가 `latest`이므로 재설치 시 버전이 올라갈 수 있습니다.
+> **API가 확실하지 않으면** 설치된 버전의 공식 문서인 `node_modules/next/dist/docs/`를 먼저 확인하세요. `next`와 `eslint-config-next`는 같은 버전으로 고정되어 있으므로 올릴 때도 함께 올리세요.
 
 ## 📌 이 프로젝트의 전제
 
@@ -450,14 +450,14 @@ export function SimpleTitle({ title }: { title: string }) {
 
 ## 코드 품질 체크리스트
 
-개발 완료 후 다음 명령어를 실행하세요. `typecheck`, `format` 스크립트는 `package.json`에 정의되어 있지 않습니다.
+개발 완료 후 다음 명령어를 실행하세요. 커밋할 때는 Husky가 바뀐 파일의 린트와 포맷, 전체 타입 검사를 자동으로 실행합니다.
 
 ```bash
-# 🚀 필수: 타입 체크
-npx tsc --noEmit
+# 🚀 필수: 타입 + 린트 + 포맷 한 번에 검사
+npm run check
 
-# 🚀 필수: 린트 검사
-npm run lint
+# 포맷 자동 수정
+npm run format
 
 # 🚀 필수: 빌드 테스트 (캐싱 / Suspense 오류도 여기서 확인됨)
 npm run build

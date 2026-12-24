@@ -89,14 +89,14 @@ async function UserList() {
   const supabase = await createClient();
   const { data: users, error } = await supabase
     .from("profiles")
-    .select("id, name");
+    .select("id, full_name");
 
   if (error) throw error;
 
   return (
     <ul className="grid gap-4">
       {users.map((user) => (
-        <li key={user.id}>{user.name}</li>
+        <li key={user.id}>{user.full_name}</li>
       ))}
     </ul>
   );
@@ -156,7 +156,7 @@ export async function updateProfileAction(
 
   const { error } = await supabase
     .from("profiles")
-    .update({ name: String(formData.get("name") ?? "") })
+    .update({ full_name: String(formData.get("name") ?? "") })
     .eq("id", data.claims.sub);
 
   return error
@@ -855,7 +855,7 @@ function BadComponent() {
 
 ### 코드 품질
 
-- [ ] `npm run lint`, `npx tsc --noEmit` 통과
+- [ ] `npm run check` 통과
 - [ ] 300줄 이하 유지
 - [ ] 명확한 네이밍
 

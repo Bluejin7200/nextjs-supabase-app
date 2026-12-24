@@ -1202,8 +1202,7 @@ function SecureForm() {
 
 ## 💡 코드 품질 확인
 
-- [ ] `npx tsc --noEmit` 통과
-- [ ] `npm run lint` 통과
+- [ ] `npm run check` 통과
 - [ ] `npm run build` 통과
 - [ ] 불필요한 리렌더링 없음
 - [ ] 메모리 누수 없음 (useEffect cleanup)
